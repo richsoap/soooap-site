@@ -1,8 +1,24 @@
+# Dependencies & build outputs
 node_modules/
 dist/
 .astro/
+
+# Environment & Cloudflare local secrets
 .env
 .env.*
 !.env.example
 .dev.vars
 .wrangler/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
