@@ -1,7 +1,8 @@
 import type { Copy } from '../config';
 
 export default {
-  nav: { home: '工作室', game: '游戏介绍', faq: '常见问题', log: '开发日志' },
+  nav: { home: '工作室', game: '游戏介绍', faq: '常见问题', log: '开发日志', picks: '游戏推荐' },
+  picks: { title: '摸鱼鸽的游戏推荐', intro: '我喜欢哪些独立游戏？每篇都聊聊推荐理由，也说清楚哪些地方可能让人劝退。', published: '发布', updated: '更新' },
   studio: '摸鱼鸽',
   intro: '你好，我是摸鱼鸽。Soooap Studio 是我一个人的独立游戏工作室。写代码、做美术，我都在尝试让 AI 搭把手。',
   game: '《武装采矿公司》',

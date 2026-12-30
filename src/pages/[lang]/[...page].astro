@@ -1,20 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCopy } from '../../i18n/copy';
 import Sketch from '../../components/Sketch.astro';
 import { locales, pages, routes, getLocalizedPath, type Locale, type Page, type Copy } from '../../i18n/config';
 
 export function getStaticPaths() {
-  const modules = import.meta.glob<Copy>('../../i18n/content/*.ts', { eager: true, import: 'default' });
   return locales.flatMap(lang => {
-    const copy = modules[`../../i18n/content/${lang}.ts`];
-    if (!copy) throw new Error(`Missing translation for ${lang}`);
-    return pages.map(page => ({
+    const copy = getCopy(lang);
+    return pages.filter(page => page !== 'picks').map(page => ({
       params: { lang, page: routes[page].slice(0, -1) || undefined },
       props: { lang, page, copy },
     }));
   });
 }
-interface Props { lang: Locale; page: Page; copy: Copy }
+interface Props { lang: Locale; page: Exclude<Page, 'picks'>; copy: Copy }
 const { lang, page, copy: c } = Astro.props;
 const link = (p: Page) => getLocalizedPath(lang, p);
 const headings = { home: c.studio, game: c.game, faq: c.nav.faq, log: c.nav.log };
@@ -48,6 +47,10 @@ const feature = page === 'home' || page === 'game';
     <div><small>Godot 4 / C#</small><h2>{c.game}</h2></div>
     <strong>{c.nav.game} →</strong>
   </a>}
+  {page === 'home' && <a class="card project picks" href={link('picks')}>
+    <div><small>{c.nav.picks}</small><h2>{c.picks.title}</h2></div>
+    <strong>{c.nav.picks} →</strong>
+  </a>}
   {page === 'game' && <section class="card">
     <p>{c.art}</p>
     <ul class="palette">{c.palette.map(color => <li><i></i>{color}</li>)}</ul>
@@ -61,8 +64,12 @@ const feature = page === 'home' || page === 'game';
     ))}
   </ol>}
   <div class="related">
-    {pages.filter(p => p !== page && p !== 'home' && !(page === 'home' && p === 'game')).map(p => (
+    {pages.filter(p => p !== page && p !== 'home' && !(page === 'home' && (p === 'game' || p === 'picks'))).map(p => (
       <a href={link(p)}>{c.nav[p]} →</a>
     ))}
   </div>
 </BaseLayout>
+
+<style>
+  .picks { margin-top: 18px }
+</style>

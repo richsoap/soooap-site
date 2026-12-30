@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PickMeta from '../../../components/PickMeta.astro';
+import { locales, type Locale } from '../../../i18n/config';
+import { getCopy } from '../../../i18n/copy';
+import { publishedPicks, pickPath } from '../../../picks';
+
+export function getStaticPaths() {
+  return locales.map(lang => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Locale;
+const { nav, picks } = getCopy(lang);
+const entries = (await publishedPicks()).filter(entry => entry.data.locale === lang);
+const schema = {
+  '@type': 'CollectionPage',
+  name: picks.title,
+  hasPart: entries.map(entry => ({
+    '@type': 'Article',
+    headline: entry.data.title,
+    url: new URL(pickPath(entry), Astro.site).href,
+    datePublished: entry.data.publishedAt,
+    dateModified: entry.data.updatedAt,
+  })),
+};
+---
+<BaseLayout {lang} page="picks" {nav} title={picks.title + ' · Soooap Studio'} description={picks.intro} {schema}>
+  <section class="hero compact">
+    <small>Soooap Studio</small>
+    <h1>{picks.title}</h1>
+    <p>{picks.intro}</p>
+  </section>
+  {entries.map(entry => (
+    <a class="card" href={pickPath(entry)}>
+      <h2>{entry.data.title} →</h2>
+      <p>{entry.data.description}</p>
+      <PickMeta data={entry.data} />
+    </a>
+  ))}
+</BaseLayout>
+<style>
+  .card + .card { margin-top: 18px }
+  p { margin-top: .75rem; color: var(--ink); font-weight: 400 }
+</style>

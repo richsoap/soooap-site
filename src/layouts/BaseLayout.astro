@@ -5,12 +5,14 @@ import { getAlternateLinks, getLocalizedPath, locales, pages, registry, type Cop
 interface Props {
   lang?: Locale;
   page?: Page;
+  languages?: Locale[];
+  suffix?: string;
   nav?: Copy['nav'];
   title: string;
   description: string;
   schema: Record<string, unknown>;
 }
-const { lang = 'en', page = 'home', nav, title, description, schema } = Astro.props;
+const { lang = 'en', page = 'home', languages = locales, suffix = '', nav, title, description, schema } = Astro.props;
 const localeMeta = registry[lang];
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
@@ -29,8 +31,8 @@ const uiHost = import.meta.env.PUBLIC_POSTHOG_UI_HOST?.trim() || 'https://us.pos
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {getAlternateLinks(site, page).map(link => <link rel="alternate" {...link} />)}
-    <meta property="og:type" content="website" />
+    {getAlternateLinks(site, page, languages, suffix).map(link => <link rel="alternate" {...link} />)}
+    <meta property="og:type" content={schema['@type'] === 'Article' ? 'article' : 'website'} />
     <meta property="og:site_name" content="Soooap Studio" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -65,8 +67,8 @@ const uiHost = import.meta.env.PUBLIC_POSTHOG_UI_HOST?.trim() || 'https://us.pos
         <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Soooap Studio</a>
         {nav && <>
           <nav>{pages.map(p => <a href={getLocalizedPath(lang, p)} aria-current={p === page ? 'page' : undefined}>{nav[p]}</a>)}</nav>
-          <div class="switch">{locales.map(l => (
-            <a href={getLocalizedPath(l, page)} lang={registry[l].htmlLang} hreflang={registry[l].hreflang}
+          <div class="switch">{languages.map(l => (
+            <a href={getLocalizedPath(l, page) + suffix} lang={registry[l].htmlLang} hreflang={registry[l].hreflang}
               aria-current={lang === l ? 'true' : undefined}>{registry[l].short}</a>
           ))}</div>
         </>}

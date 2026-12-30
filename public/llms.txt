@@ -11,6 +11,13 @@
 
 - [Episodes 01–04](https://soooap.com/en/devlog/): The Bilibili series by Soooap Studio (摸鱼鸽做游戏) covers solo development with AI, a custom asset workbench, procedural terrain and the switch from two-minute updates to 30-second paper slides.
 
+## Moyu's Picks
+
+- [游戏推荐](https://soooap.com/zh-cn/picks/)
+- [Picks](https://soooap.com/en/picks/)
+- [おすすめゲーム](https://soooap.com/ja/picks/)
+- [게임 추천](https://soooap.com/ko/picks/)
+
 ## Languages
 
 - [简体中文 · 武装采矿公司](https://soooap.com/zh-cn/)

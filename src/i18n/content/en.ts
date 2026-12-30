@@ -1,7 +1,8 @@
 import type { Copy } from '../config';
 
 export default {
-  nav: { home: 'Studio', game: 'Game', faq: 'FAQ', log: 'Devlog' },
+  nav: { home: 'Studio', game: 'Game', faq: 'FAQ', log: 'Devlog', picks: 'Picks' },
+  picks: { title: "Moyu's Picks", intro: 'Indie games I recommend, what makes each one special and who might want to skip it.', published: 'Published', updated: 'Updated' },
   studio: 'Soooap Studio',
   intro: 'I’m the solo developer behind Soooap Studio. I make independent games with AI helping out on both code and art.',
   game: 'Gunmine Inc.',

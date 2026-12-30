@@ -1,7 +1,8 @@
 import type { Copy } from '../config';
 
 export default {
-  nav: { home: '스튜디오', game: '게임 소개', faq: '자주 묻는 질문', log: '개발 일지' },
+  nav: { home: '스튜디오', game: '게임 소개', faq: '자주 묻는 질문', log: '개발 일지', picks: '게임 추천' },
+  picks: { title: 'Moyu의 추천 게임', intro: '제가 좋아하는 인디 게임을 소개합니다. 추천하는 이유와 취향이 갈릴 만한 점을 함께 짚어 봅니다.', published: '게시', updated: '수정' },
   studio: 'Soooap Studio',
   intro: 'Soooap Studio는 혼자 꾸려 가는 인디 게임 스튜디오입니다. 코드를 짤 때도 그림을 그릴 때도 AI의 도움을 받습니다.',
   game: '무장채굴회사 (Gunmine Inc.)',

@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PickMeta from '../../../components/PickMeta.astro';
+import { getLocalizedPath, locales, type Locale } from '../../../i18n/config';
+import { getCopy } from '../../../i18n/copy';
+import { publishedPicks, type PickEntry } from '../../../picks';
+
+export async function getStaticPaths() {
+  const entries = await publishedPicks();
+  const translations = new Map<string, Set<Locale>>();
+  for (const { data: { slugKey, locale } } of entries) {
+    if (!translations.has(slugKey)) translations.set(slugKey, new Set());
+    translations.get(slugKey)!.add(locale);
+  }
+  return entries.map(entry => {
+    const { locale, slugKey } = entry.data;
+    const languages = locales.filter(lang => translations.get(slugKey)!.has(lang));
+    return { params: { lang: locale, slug: slugKey }, props: { entry, languages } };
+  });
+}
+
+interface Props { entry: PickEntry; languages: Locale[] }
+const { entry, languages } = Astro.props;
+const { Content } = await render(entry);
+const { locale: lang, title, description, slugKey, publishedAt, updatedAt, featuredGames } = entry.data;
+const { nav, picks } = getCopy(lang);
+const schema = {
+  '@type': 'Article',
+  headline: title,
+  author: { '@type': 'Organization', name: 'Soooap Studio' },
+  datePublished: publishedAt,
+  dateModified: updatedAt,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: featuredGames.filter(game => !game.isOwnGame).map((game, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'VideoGame',
+        name: game.name,
+        description: game.reason,
+        creator: game.developer ? { '@type': 'Thing', name: game.developer } : undefined,
+      },
+    })),
+  },
+};
+---
+<BaseLayout {lang} page="picks" {nav} {languages} suffix={slugKey + '/'}
+  title={title + ' · ' + picks.title} {description} {schema}>
+  <article>
+    <div class="hero compact">
+      <a href={getLocalizedPath(lang, 'picks')}>← {picks.title}</a>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <PickMeta data={entry.data} />
+    </div>
+    <div class="card prose"><Content /></div>
+  </article>
+</BaseLayout>
+<style>
+  article { max-width: 800px; margin-inline: auto }
+  h1 { font-size: clamp(2rem, 4.4vw, 3.4rem) }
+  .prose { line-height: 1.8; overflow-wrap: anywhere }
+  .prose :global(h2) { scroll-margin-top: 12rem; color: var(--green) }
+  .prose :global(h2:not(:first-child)) { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line) }
+  .prose :global(p) { margin-top: .85rem }
+  .prose :global(blockquote) { margin: 1rem 0 0; padding: 1rem; border-left: 4px solid var(--yellow); background: var(--paper) }
+  .prose :global(blockquote p:first-child) { margin-top: 0 }
+  .prose :global(ul), .prose :global(ol) { padding-inline-start: 1.4rem }
+  .prose :global(li + li) { margin-top: .5rem }
+  .prose :global(a) { text-decoration: underline; text-underline-offset: .2em }
+</style>

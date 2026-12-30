@@ -1,7 +1,8 @@
 import type { Copy } from '../config';
 
 export default {
-  nav: { home: 'スタジオ', game: 'ゲーム紹介', faq: 'よくある質問', log: '開発日誌' },
+  nav: { home: 'スタジオ', game: 'ゲーム紹介', faq: 'よくある質問', log: '開発日誌', picks: 'おすすめゲーム' },
+  picks: { title: 'Moyuのおすすめゲーム', intro: 'お気に入りのインディーゲームを紹介します。魅力に加えて、好みが分かれそうな点も書きます。', published: '公開', updated: '更新' },
   studio: 'Soooap Studio',
   intro: 'Soooap Studio は、ひとりでゲームを作るインディースタジオです。プログラミングにも絵作りにも、AI の力を借りています。',
   game: '武装採掘カンパニー (Gunmine Inc.)',

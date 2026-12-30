@@ -1,0 +1,17 @@
+---
+import type { PickEntry } from '../picks';
+import { getCopy } from '../i18n/copy';
+
+interface Props { data: PickEntry['data'] }
+const { locale, publishedAt, updatedAt, tags } = Astro.props.data;
+const labels = getCopy(locale).picks;
+---
+<div class="meta">
+  <span>{labels.published} <time datetime={publishedAt}>{publishedAt}</time></span>
+  <span>{labels.updated} <time datetime={updatedAt}>{updatedAt}</time></span>
+  {tags.map(tag => <span class="tag">{tag}</span>)}
+</div>
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin-top: 1rem; font-size: .88rem; color: var(--green); font-weight: 500 }
+  .tag { border: 1px solid var(--line); border-radius: 4px; padding: .18rem .55rem }
+</style>
