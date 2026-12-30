@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sketch from '../components/Sketch.astro';
+import { locales, registry, getLocalizedPath } from '../i18n/config';
+---
+<BaseLayout title="Soooap Studio — Choose a language"
+  description="Explore Gunmine Inc. and the development journal of Soooap Studio, a solo indie game studio."
+  schema={{ '@type': 'WebSite', name: 'Soooap Studio' }}>
+  <section class="hero">
+    <div>
+      <small>Gunmine Inc.</small>
+      <h1>Soooap Studio</h1>
+      <p>One developer, a sketchbook and a game in progress.</p>
+    </div>
+    <Sketch />
+  </section>
+  <h2>Choose a language</h2>
+  <div class="choices">
+    {locales.map(l => <a class="card" href={getLocalizedPath(l)} lang={registry[l].htmlLang} hreflang={registry[l].hreflang}>{registry[l].label}<span>↗</span></a>)}
+  </div>
+</BaseLayout>

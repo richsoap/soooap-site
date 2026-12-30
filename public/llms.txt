@@ -1,0 +1,19 @@
+# Soooap Studio
+
+> Soooap Studio is a solo independent game studio. The developer, known in Chinese as 摸鱼鸽, uses AI to assist with engineering and art.
+
+## Gunmine Inc.
+
+- [Public overview](https://soooap.com/en/gunmine/): In active development with Godot 4 and C#. Architectural sketches leave about 85% of the warm paper open, with colored-pencil accents in engineering yellow, crimson, electric cyan and warm amber.
+- [Frequently asked questions](https://soooap.com/en/gunmine/faq/): Developer, tools, visual direction and public updates.
+
+## Devlog
+
+- [Episodes 01–04](https://soooap.com/en/devlog/): The Bilibili series by Soooap Studio (摸鱼鸽做游戏) covers solo development with AI, a custom asset workbench, procedural terrain and the switch from two-minute updates to 30-second paper slides.
+
+## Languages
+
+- [简体中文 · 武装采矿公司](https://soooap.com/zh-cn/)
+- [English · Gunmine Inc.](https://soooap.com/en/)
+- [日本語 · 武装採掘カンパニー](https://soooap.com/ja/)
+- [한국어 · 무장채굴회사](https://soooap.com/ko/)

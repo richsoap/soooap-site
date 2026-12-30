@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Sketch from '../../components/Sketch.astro';
+import { locales, pages, routes, getLocalizedPath, type Locale, type Page, type Copy } from '../../i18n/config';
+
+export function getStaticPaths() {
+  const modules = import.meta.glob<Copy>('../../i18n/content/*.ts', { eager: true, import: 'default' });
+  return locales.flatMap(lang => {
+    const copy = modules[`../../i18n/content/${lang}.ts`];
+    if (!copy) throw new Error(`Missing translation for ${lang}`);
+    return pages.map(page => ({
+      params: { lang, page: routes[page].slice(0, -1) || undefined },
+      props: { lang, page, copy },
+    }));
+  });
+}
+interface Props { lang: Locale; page: Page; copy: Copy }
+const { lang, page, copy: c } = Astro.props;
+const link = (p: Page) => getLocalizedPath(lang, p);
+const headings = { home: c.studio, game: c.game, faq: c.nav.faq, log: c.nav.log };
+const description = { home: c.intro, game: c.development, faq: c.faq, log: c.log }[page];
+const title = page === 'home'
+  ? [c.studio, 'Soooap Studio', c.game].filter((v, i, a) => a.indexOf(v) === i).join(' · ')
+  : [page === 'game' ? '' : headings[page], c.game, 'Soooap Studio'].filter(Boolean).join(' · ');
+const studio = { '@type': 'Organization', name: 'Soooap Studio', alternateName: '摸鱼鸽' };
+const schema = {
+  home: studio,
+  game: { '@type': 'VideoGame', name: c.game, creator: studio },
+  faq: { '@type': 'FAQPage', name: title, mainEntity: c.questions.map(([name, text]) => ({
+    '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+  })) },
+  log: { '@type': 'CollectionPage', name: title, hasPart: c.episodes.map(([name, description], i) => ({
+    '@type': 'CreativeWork', name, description, position: i + 1,
+  })) },
+}[page];
+const feature = page === 'home' || page === 'game';
+---
+<BaseLayout {lang} {page} nav={c.nav} {title} {description} {schema}>
+  <section class:list={['hero', { compact: !feature }]}>
+    <div>
+      <small>{feature ? c.nav[page] : c.game}</small>
+      <h1>{headings[page]}</h1>
+      <p>{description}</p>
+    </div>
+    {feature && <Sketch />}
+  </section>
+  {page === 'home' && <a class="card project" href={link('game')}>
+    <div><small>Godot 4 / C#</small><h2>{c.game}</h2></div>
+    <strong>{c.nav.game} →</strong>
+  </a>}
+  {page === 'game' && <section class="card">
+    <p>{c.art}</p>
+    <ul class="palette">{c.palette.map(color => <li><i></i>{color}</li>)}</ul>
+  </section>}
+  {!feature && <ol class="entries">
+    {(page === 'faq' ? c.questions : c.episodes).map(([heading, body], i) => (
+      <li class="card">
+        <b>{page === 'faq' ? 'Q' : 'EP'} 0{i + 1}</b>
+        <div><h2>{heading}</h2><p>{body}</p></div>
+      </li>
+    ))}
+  </ol>}
+  <div class="related">
+    {pages.filter(p => p !== page && p !== 'home' && !(page === 'home' && p === 'game')).map(p => (
+      <a href={link(p)}>{c.nav[p]} →</a>
+    ))}
+  </div>
+</BaseLayout>

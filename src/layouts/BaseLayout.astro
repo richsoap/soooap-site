@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import { getAlternateLinks, getLocalizedPath, locales, pages, registry, type Copy, type Locale, type Page } from '../i18n/config';
+
+interface Props {
+  lang?: Locale;
+  page?: Page;
+  nav?: Copy['nav'];
+  title: string;
+  description: string;
+  schema: Record<string, unknown>;
+}
+const { lang = 'en', page = 'home', nav, title, description, schema } = Astro.props;
+const localeMeta = registry[lang];
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const data = {
+  '@context': 'https://schema.org', ...schema,
+  url: canonical, inLanguage: localeMeta.htmlLang, description,
+};
+const key = import.meta.env.PUBLIC_POSTHOG_KEY?.trim();
+const uiHost = import.meta.env.PUBLIC_POSTHOG_UI_HOST?.trim() || 'https://us.posthog.com';
+---
+<!doctype html>
+<html lang={localeMeta.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {getAlternateLinks(site, page).map(link => <link rel="alternate" {...link} />)}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Soooap Studio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+    {key && (
+      <script is:inline define:vars={{ key, uiHost }}>
+        // Queue a single initialization for PostHog's array.js loader.
+        const ph = window.posthog = [];
+        ph.__SV = 1;
+        ph.people = [];
+        ph._i = [];
+        ph.init = (token, options) => ph._i.push([token, options, 'posthog']);
+        ph.init(key, {
+          api_host: '/ingest',
+          ui_host: uiHost,
+          person_profiles: 'identified_only',
+        });
+        const sdk = document.createElement('script');
+        sdk.async = true;
+        sdk.src = '/ingest/static/array.js';
+        document.head.appendChild(sdk);
+      </script>
+    )}
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Soooap Studio</a>
+        {nav && <>
+          <nav>{pages.map(p => <a href={getLocalizedPath(lang, p)} aria-current={p === page ? 'page' : undefined}>{nav[p]}</a>)}</nav>
+          <div class="switch">{locales.map(l => (
+            <a href={getLocalizedPath(l, page)} lang={registry[l].htmlLang} hreflang={registry[l].hreflang}
+              aria-current={lang === l ? 'true' : undefined}>{registry[l].short}</a>
+          ))}</div>
+        </>}
+      </div>
+    </header>
+    <main class="wrap"><slot /></main>
+    <footer class="wrap"><span>© Soooap Studio</span><span class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span></footer>
+  </body>
+</html>
