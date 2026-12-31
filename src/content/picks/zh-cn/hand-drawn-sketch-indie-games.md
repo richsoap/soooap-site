@@ -17,7 +17,7 @@ featuredGames:
     developer: Rundisc
     reason: "结合建筑和动作推断文字含义。"
   - name: Gunmine Inc.
-    developer: Soooap Studio
+    developer: LoafBird Studio
     reason: "开发者自述，仅介绍公开美术方向。"
     isOwnGame: true
 draft: false
@@ -44,6 +44,6 @@ Rundisc 的《[Chants of Sennaar](https://store.steampowered.com/app/1931770/)�
 
 ## 开发者自述：《武装采矿公司》的暖纸与彩铅
 
-> [《武装采矿公司》（Gunmine Inc.）](/zh-cn/gunmine/) 是我在 Soooap Studio 开发中的自家游戏。这里夹一点私货，只聊已经公开的画风。
+> [《武装采矿公司》（Gunmine Inc.）](/zh-cn/gunmine/) 是我在 LoafBird Studio 开发中的自家游戏。这里夹一点私货，只聊已经公开的画风。
 
 《武装采矿公司》用暖色纸底衬托建筑速写，约 85% 的纸面留白。我喜欢用少量彩铅标出重点，让细线仍然清楚可见。

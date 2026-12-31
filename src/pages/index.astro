@@ -1,15 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { studioOrganization } from '../i18n/copy';
 import Sketch from '../components/Sketch.astro';
 import { locales, registry, getLocalizedPath } from '../i18n/config';
 ---
-<BaseLayout title="Soooap Studio — Choose a language"
-  description="Explore Gunmine Inc. and the development journal of Soooap Studio, a solo indie game studio."
-  schema={{ '@type': 'WebSite', name: 'Soooap Studio' }}>
+<BaseLayout title="LoafBird Studio — Choose a language"
+  description="Explore Gunmine Inc. and the development journal of LoafBird Studio, a solo indie game studio."
+  schema={{ '@type': 'WebSite', name: 'LoafBird Studio', publisher: studioOrganization(Astro.site!) }}>
   <section class="hero">
     <div>
       <small>Gunmine Inc.</small>
-      <h1>Soooap Studio</h1>
+      <h1>
+        <img src="/loafbird-logo.png" width="36" height="36" alt="LoafBird Studio" aria-hidden="true" />
+        LoafBird Studio
+      </h1>
       <p>One developer, a sketchbook and a game in progress.</p>
     </div>
     <Sketch />
@@ -19,3 +23,8 @@ import { locales, registry, getLocalizedPath } from '../i18n/config';
     {locales.map(l => <a class="card" href={getLocalizedPath(l)} lang={registry[l].htmlLang} hreflang={registry[l].hreflang}>{registry[l].label}<span>↗</span></a>)}
   </div>
 </BaseLayout>
+
+<style>
+  h1 { display: flex; align-items: center; gap: 12px }
+  h1 img { flex: none }
+</style>

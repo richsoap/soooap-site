@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { locales } from './src/i18n/config.ts';
 
-const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://soooap.com';
+const SITE_URL = process.env.PUBLIC_SITE_URL || 'https://loafbird.com';
 
 export default defineConfig({
   site: SITE_URL,

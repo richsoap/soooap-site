@@ -17,7 +17,7 @@ featuredGames:
     developer: Rundisc
     reason: "Read architecture and gestures to decode glyphs."
   - name: Gunmine Inc.
-    developer: Soooap Studio
+    developer: LoafBird Studio
     reason: "Developer disclosure on the public art direction."
     isOwnGame: true
 draft: false
@@ -44,6 +44,6 @@ Fine outlines against broad fields of color make repeated marks easy to spot aro
 
 ## Developer note on the paper and pencils of Gunmine Inc.
 
-> [Gunmine Inc. (《武装采矿公司》)](/en/gunmine/) is my own game in development at Soooap Studio. A little self-promotion here, limited to the public art direction.
+> [Gunmine Inc. (《武装采矿公司》)](/en/gunmine/) is my own game in development at LoafBird Studio. A little self-promotion here, limited to the public art direction.
 
 Gunmine Inc. pairs architectural sketches with a warm paper background. I leave about 85% of the page open so a few colored-pencil accents can draw the eye without drowning out the fine lines.

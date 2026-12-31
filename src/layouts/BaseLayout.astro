@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { studioOrganization } from '../i18n/copy';
 import { getAlternateLinks, getLocalizedPath, locales, pages, registry, type Copy, type Locale, type Page } from '../i18n/config';
 
 interface Props {
@@ -15,6 +16,7 @@ interface Props {
 const { lang = 'en', page = 'home', languages = locales, suffix = '', nav, title, description, schema } = Astro.props;
 const localeMeta = registry[lang];
 const site = Astro.site!;
+const { logo } = studioOrganization(site);
 const canonical = new URL(Astro.url.pathname, site).href;
 const data = {
   '@context': 'https://schema.org', ...schema,
@@ -30,13 +32,17 @@ const uiHost = import.meta.env.PUBLIC_POSTHOG_UI_HOST?.trim() || 'https://us.pos
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonical} />
     {getAlternateLinks(site, page, languages, suffix).map(link => <link rel="alternate" {...link} />)}
     <meta property="og:type" content={schema['@type'] === 'Article' ? 'article' : 'website'} />
-    <meta property="og:site_name" content="Soooap Studio" />
+    <meta property="og:site_name" content="LoafBird Studio" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={logo} />
+    <meta name="twitter:image" content={logo} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -64,7 +70,10 @@ const uiHost = import.meta.env.PUBLIC_POSTHOG_UI_HOST?.trim() || 'https://us.pos
   <body>
     <header>
       <div class="wrap bar">
-        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Soooap Studio</a>
+        <a class="brand" href="/" aria-label="LoafBird Studio">
+          <img src="/loafbird-logo.png" width="36" height="36" alt="LoafBird Studio" />
+          LoafBird Studio
+        </a>
         {nav && <>
           <nav>{pages.map(p => <a href={getLocalizedPath(lang, p)} aria-current={p === page ? 'page' : undefined}>{nav[p]}</a>)}</nav>
           <div class="switch">{languages.map(l => (
@@ -75,6 +84,6 @@ const uiHost = import.meta.env.PUBLIC_POSTHOG_UI_HOST?.trim() || 'https://us.pos
       </div>
     </header>
     <main class="wrap"><slot /></main>
-    <footer class="wrap"><span>© Soooap Studio</span><span class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span></footer>
+    <footer class="wrap"><span>© LoafBird Studio</span><span class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span></footer>
   </body>
 </html>

@@ -25,4 +25,4 @@ Allow: /
 User-agent: Baiduspider
 Allow: /
 
-Sitemap: https://soooap.com/sitemap-index.xml
+Sitemap: https://loafbird.com/sitemap-index.xml

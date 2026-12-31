@@ -17,7 +17,7 @@ featuredGames:
     developer: Rundisc
     reason: "建物や身振りを手がかりに文字を解く。"
   - name: Gunmine Inc.
-    developer: Soooap Studio
+    developer: LoafBird Studio
     reason: "開発者による公開済みの美術方針の紹介。"
     isOwnGame: true
 draft: false
@@ -44,6 +44,6 @@ Rundiscの『[Chants of Sennaar](https://store.steampowered.com/app/1931770/)』
 
 ## 開発者メモ『武装採掘カンパニー』の紙と色鉛筆
 
-> [『武装採掘カンパニー』（Gunmine Inc.／《武装采矿公司》）](/ja/gunmine/) は私がSoooap Studioで開発中のゲームです。少しだけ宣伝を兼ねて、公開済みの美術方針を紹介します。
+> [『武装採掘カンパニー』（Gunmine Inc.／《武装采矿公司》）](/ja/gunmine/) は私がLoafBird Studioで開発中のゲームです。少しだけ宣伝を兼ねて、公開済みの美術方針を紹介します。
 
 『武装採掘カンパニー』では温かみのある紙に建築スケッチを描き、紙面の約85%を余白にしています。細い線を生かしながら、目を引きたい部分にだけ色鉛筆で色を添えます。

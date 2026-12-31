@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCopy } from '../../i18n/copy';
+import { getCopy, studioOrganization } from '../../i18n/copy';
 import Sketch from '../../components/Sketch.astro';
 import { locales, pages, routes, getLocalizedPath, type Locale, type Page, type Copy } from '../../i18n/config';
 
@@ -19,9 +19,9 @@ const link = (p: Page) => getLocalizedPath(lang, p);
 const headings = { home: c.studio, game: c.game, faq: c.nav.faq, log: c.nav.log };
 const description = { home: c.intro, game: c.development, faq: c.faq, log: c.log }[page];
 const title = page === 'home'
-  ? [c.studio, 'Soooap Studio', c.game].filter((v, i, a) => a.indexOf(v) === i).join(' · ')
-  : [page === 'game' ? '' : headings[page], c.game, 'Soooap Studio'].filter(Boolean).join(' · ');
-const studio = { '@type': 'Organization', name: 'Soooap Studio', alternateName: '摸鱼鸽' };
+  ? [c.studio, c.game].join(' · ')
+  : [page === 'game' ? '' : headings[page], c.game, 'LoafBird Studio'].filter(Boolean).join(' · ');
+const studio = studioOrganization(Astro.site!);
 const schema = {
   home: studio,
   game: { '@type': 'VideoGame', name: c.game, creator: studio },

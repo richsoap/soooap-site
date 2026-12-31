@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PickMeta from '../../../components/PickMeta.astro';
 import { getLocalizedPath, locales, type Locale } from '../../../i18n/config';
-import { getCopy } from '../../../i18n/copy';
+import { getCopy, studioOrganization } from '../../../i18n/copy';
 import { publishedPicks, type PickEntry } from '../../../picks';
 
 export async function getStaticPaths() {
@@ -28,7 +28,7 @@ const { nav, picks } = getCopy(lang);
 const schema = {
   '@type': 'Article',
   headline: title,
-  author: { '@type': 'Organization', name: 'Soooap Studio' },
+  author: studioOrganization(Astro.site!),
   datePublished: publishedAt,
   dateModified: updatedAt,
   mainEntity: {

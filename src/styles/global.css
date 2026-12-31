@@ -26,10 +26,6 @@ header {
 }
 .bar, footer { justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 20px }
 .brand { color: var(--ink); font-size: 1.15rem; letter-spacing: -.04em; font-weight: 850; gap: 10px }
-.mark {
-  width: 26px; height: 26px; border: 2px solid; border-radius: 45% 48% 40% 50%;
-  transform: rotate(-12deg); background: var(--yellow); box-shadow: 2px 2px var(--ink);
-}
 nav { gap: clamp(14px, 2.3vw, 34px); font-size: .92rem }
 .switch { font-size: .81rem }
 .switch a + a::before { content: '/'; margin-inline: 7px; color: #998c73 }
@@ -81,7 +77,6 @@ li:nth-child(4) i, i:nth-child(4) { background: var(--amber) }
   .hero { grid-template-columns: 1fr; gap: 22px; padding-block: 36px }
   .hero svg { width: min(75%, 270px); justify-self: center }
   .brand { font-size: 1rem }
-  .mark { width: 20px; height: 20px }
   .switch { font-size: .75rem }
   .switch a + a::before { margin-inline: 4px }
   nav { gap: 9px; font-size: .82rem }

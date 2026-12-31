@@ -1,8 +1,8 @@
-# Soooap Studio
+# LoafBird Studio
 
-Astro 5 renders a language selector at `/` and four static pages per locale.
+Astro 5 renders a language selector at `/` and six static pages per locale (25 pages total).
 Each of `/zh-cn/`, `/en/`, `/ja/` and `/ko/` has a studio home, `gunmine/`,
-`gunmine/faq/` and `devlog/`. Language links keep you on the same page.
+`gunmine/faq/`, `devlog/`, `picks/` and `picks/hand-drawn-sketch-indie-games/`. Language links keep you on the same page.
 
 ## Run locally
 
@@ -28,7 +28,7 @@ export PUBLIC_SITE_URL=https://your-project.pages.dev
 npm run build
 ```
 
-Without an override the site uses https://soooap.com. The sitemap, canonical links,
+Without an override the site uses https://loafbird.com. The sitemap, canonical links,
 JSON-LD URLs and alternates follow the build setting. The files in `public/` always
 reference the production domain. Update them if the permanent domain changes.
 
@@ -41,10 +41,10 @@ reference the production domain. Update them if the permanent domain changes.
 3. Set `PUBLIC_SITE_URL` to your Pages origin if you want preview URLs before
    attaching the domain. Configure preview and production settings separately.
 4. Deploy and check the root selector, all four languages and `/sitemap-index.xml`.
-5. In the project's **Custom domains**, add `soooap.com`. For the apex domain,
+5. In the project's **Custom domains**, add `loafbird.com`. For the apex domain,
    use the Cloudflare DNS zone in the same account. Complete DNS activation and
    wait for HTTPS. Remove the production URL override or set it to
-   `https://soooap.com`, then rebuild and check the canonical links.
+   `https://loafbird.com`, then rebuild and check the canonical links.
 
 ## Optional PostHog analytics
 

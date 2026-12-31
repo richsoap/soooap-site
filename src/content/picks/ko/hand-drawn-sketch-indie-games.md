@@ -17,7 +17,7 @@ featuredGames:
     developer: Rundisc
     reason: "건물과 몸짓을 단서로 문자를 해독합니다."
   - name: Gunmine Inc.
-    developer: Soooap Studio
+    developer: LoafBird Studio
     reason: "개발자가 공개한 미술 방향을 소개합니다."
     isOwnGame: true
 draft: false
@@ -44,6 +44,6 @@ Rundisc의 [Chants of Sennaar](https://store.steampowered.com/app/1931770/)에�
 
 ## 개발자 노트 〈무장채굴회사〉의 종이와 색연필
 
-> [〈무장채굴회사〉(Gunmine Inc. / 《武装采矿公司》)](/ko/gunmine/)는 제가 Soooap Studio에서 개발 중인 게임입니다. 잠깐 홍보를 겸해 이미 공개한 미술 방향만 소개합니다.
+> [〈무장채굴회사〉(Gunmine Inc. / 《武装采矿公司》)](/ko/gunmine/)는 제가 LoafBird Studio에서 개발 중인 게임입니다. 잠깐 홍보를 겸해 이미 공개한 미술 방향만 소개합니다.
 
 〈무장채굴회사〉는 따뜻한 색감의 종이에 건축 스케치를 그리듯 화면을 구성합니다. 종이의 약 85%를 여백으로 남기고 시선을 끌 부분에만 색연필로 포인트를 줘 가는 선을 살립니다.
